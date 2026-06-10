@@ -1,0 +1,171 @@
+/* pages/record/index.wxss */
+page {
+  background-color: var(--color-bg);
+  font-family: PingFang SC;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Tab Bar */
+.tab-bar {
+  display: flex;
+  background-color: var(--color-card);
+  border-bottom: 1rpx solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  position: relative;
+}
+
+.tab-active {
+  color: var(--color-primary);
+}
+
+.tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background-color: var(--color-primary);
+  border-radius: 2rpx;
+}
+
+.tab-text {
+  font-size: var(--font-md);
+  font-weight: 500;
+}
+
+/* Content */
+.content {
+  padding: 20rpx 30rpx;
+  flex: 1;
+}
+
+.date-info {
+  font-size: var(--font-base);
+  color: var(--color-text-secondary);
+  margin-bottom: 20rpx;
+}
+
+/* Card List */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.student-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.duty-type {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  background-color: rgba(0, 0, 0, 0.04);
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.card-date {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+/* Status */
+.status {
+  font-size: var(--font-base);
+  font-weight: 500;
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.status-pending {
+  color: var(--color-text-tertiary);
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.status-checkedIn {
+  color: var(--color-warning);
+  background-color: rgba(255, 140, 0, 0.1);
+}
+
+.status-completed {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.status-absent {
+  color: var(--color-danger);
+  background-color: rgba(255, 77, 79, 0.1);
+}
+
+/* Actions */
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12rpx;
+  border-top: 1rpx solid var(--color-border);
+}
+
+.btn-checkin {
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  font-size: var(--font-sm);
+}
+
+.btn-complete {
+  background-color: var(--color-warning);
+  color: #fff;
+  border: none;
+  font-size: var(--font-sm);
+}
+
+/* Empty */
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-text {
+  font-size: var(--font-base);
+  color: var(--color-text-tertiary);
+}

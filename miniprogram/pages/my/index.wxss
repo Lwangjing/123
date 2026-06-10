@@ -1,0 +1,279 @@
+/* pages/my/index.wxss */
+page {
+  background-color: var(--color-bg);
+  font-family: PingFang SC;
+}
+
+.container {
+  padding: 0 30rpx 40rpx;
+}
+
+/* 用户头像区域 */
+.user-section {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  border-radius: var(--radius-lg);
+  padding: 40rpx 32rpx;
+  margin: 30rpx 0;
+  color: #fff;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  overflow: hidden;
+}
+
+.avatar-img {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.user-desc {
+  font-size: 26rpx;
+  opacity: 0.8;
+}
+
+/* 值日统计卡片 */
+.stat-card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-header {
+  margin-bottom: 24rpx;
+}
+
+.stat-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.stat-body {
+  display: flex;
+  align-items: center;
+}
+
+/* 圆形进度条 */
+.progress-ring {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  flex-shrink: 0;
+}
+
+.ring-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+}
+
+.ring-fill {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  mask: radial-gradient(transparent 56rpx, #000 56rpx);
+  -webkit-mask: radial-gradient(transparent 56rpx, #000 56rpx);
+}
+
+.ring-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ring-value {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.ring-label {
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+  margin-top: 4rpx;
+}
+
+/* 统计数据 */
+.stat-numbers {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-left: 40rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  font-size: var(--font-xl);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.stat-desc {
+  font-size: var(--font-sm);
+  color: var(--color-text-tertiary);
+  margin-top: 4rpx;
+}
+
+/* 通用卡片 */
+.section-card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid var(--color-border);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.section-more {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: var(--color-primary);
+}
+
+.arrow {
+  margin-left: 6rpx;
+  font-size: var(--font-sm);
+}
+
+/* 记录列表 */
+.record-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.record-date {
+  font-size: var(--font-base);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.record-type {
+  font-size: var(--font-sm);
+  color: var(--color-text-tertiary);
+  margin-top: 4rpx;
+}
+
+.record-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.record-students {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: 4rpx;
+}
+
+.record-status {
+  font-size: var(--font-sm);
+  padding: 2rpx 12rpx;
+  border-radius: 16rpx;
+}
+
+.record-status.done {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.record-status.pending {
+  color: #ff9800;
+  background-color: rgba(255, 152, 0, 0.08);
+}
+
+/* 空状态/加载 */
+.empty-records,
+.loading {
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 26rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* 菜单项 */
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.menu-icon-view {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+  background: var(--color-primary-light);
+  border-radius: 6rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: var(--font-base);
+  color: var(--color-text);
+}
+
+.menu-arrow {
+  font-size: var(--font-sm);
+  color: var(--color-text-tertiary);
+}

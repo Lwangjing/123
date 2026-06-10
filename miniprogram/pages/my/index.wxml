@@ -1,0 +1,88 @@
+<!-- pages/my/index.wxml -->
+<view class="container">
+  <!-- 用户头像区域 -->
+  <view class="user-section">
+    <view class="avatar">
+      <image class="avatar-img" src="/images/avatar.png" mode="aspectFit"></image>
+    </view>
+    <view class="user-info">
+      <text class="user-name">我的值日</text>
+      <text class="user-desc">查看值日统计与记录</text>
+    </view>
+  </view>
+
+  <!-- 值日统计卡片 -->
+  <view class="stat-card">
+    <view class="stat-header">
+      <text class="stat-title">值日统计</text>
+    </view>
+    <view class="stat-body">
+      <!-- 圆形进度 -->
+      <view class="progress-ring">
+        <view class="ring-bg"></view>
+        <view
+          class="ring-fill"
+          style="background: conic-gradient(#07c160 {{statistics.completionRateNum}}%, transparent {{statistics.completionRateNum}}%);"
+        ></view>
+        <view class="ring-center">
+          <text class="ring-value">{{statistics.completionRateDisplay}}</text>
+          <text class="ring-label">完成率</text>
+        </view>
+      </view>
+      <!-- 统计数据 -->
+      <view class="stat-numbers">
+        <view class="stat-item">
+          <text class="stat-num">{{statistics.totalCount}}</text>
+          <text class="stat-desc">总值日次数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num">{{statistics.completedCount}}</text>
+          <text class="stat-desc">已完成次数</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近值日记录 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">最近值日</text>
+      <view class="section-more" bindtap="goToHistory">
+        <text>查看全部</text>
+        <text class="arrow">&gt;</text>
+      </view>
+    </view>
+    <view class="section-body">
+      <view class="record-item" wx:for="{{recentRecords}}" wx:key="_id" wx:for-item="record">
+        <view class="record-left">
+          <text class="record-date">{{record.date}}</text>
+          <text class="record-type">{{record.duty_type || '值日'}}</text>
+        </view>
+        <view class="record-right">
+          <text class="record-students">{{record.student_names ? record.student_names.join('、') : '暂无'}}</text>
+          <text class="record-status {{record.status === 'completed' ? 'done' : 'pending'}}">{{record.status === 'completed' ? '已完成' : '未完成'}}</text>
+        </view>
+      </view>
+      <view class="empty-records" wx:if="{{recentRecords.length === 0 && !loading}}">
+        <text>暂无值日记录</text>
+      </view>
+      <view class="loading" wx:if="{{loading}}">
+        <text>加载中...</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置管理 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">设置管理</text>
+    </view>
+    <view class="section-body">
+      <view class="menu-item" bindtap="onSettingsTap">
+        <view class="menu-icon-view"></view>
+        <text class="menu-text">设置</text>
+        <text class="menu-arrow">&gt;</text>
+      </view>
+    </view>
+  </view>
+</view>

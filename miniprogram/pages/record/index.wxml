@@ -1,0 +1,56 @@
+<!-- pages/record/index.wxml -->
+<view class="container">
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'today' ? 'tab-active' : ''}}" data-tab="today" bindtap="switchTab">
+      <text class="tab-text">今日值日</text>
+    </view>
+    <view class="tab-item {{currentTab === 'my' ? 'tab-active' : ''}}" data-tab="my" bindtap="switchTab">
+      <text class="tab-text">我的记录</text>
+    </view>
+  </view>
+
+  <!-- 今日值日列表 -->
+  <view class="content" wx:if="{{currentTab === 'today'}}">
+    <view class="date-info">{{todayDate}} 值日安排</view>
+    <view class="card-list">
+      <view class="card" wx:for="{{todayList}}" wx:key="_id" wx:for-item="item">
+        <view class="card-header">
+          <text class="student-name">{{item.student_name}}</text>
+          <text class="duty-type">{{item.duty_type}}</text>
+        </view>
+        <view class="card-body">
+          <view class="status {{getStatusClass(item.status)}}">{{getStatusText(item.status)}}</view>
+        </view>
+        <view class="card-actions" wx:if="{{item.status === 'pending'}}">
+          <button class="btn-checkin" size="mini" data-item="{{item}}" bindtap="checkIn">签到</button>
+        </view>
+        <view class="card-actions" wx:elif="{{item.status === 'checked_in'}}">
+          <button class="btn-complete" size="mini" data-item="{{item}}" bindtap="confirmComplete">完成</button>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{todayList.length === 0}}">
+        <text class="empty-text">今日暂无值日安排</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的记录 -->
+  <view class="content" wx:if="{{currentTab === 'my'}}">
+    <view class="card-list">
+      <view class="card" wx:for="{{myRecords}}" wx:key="_id" wx:for-item="item">
+        <view class="card-header">
+          <text class="student-name">{{item.student_name || item.student_id}}</text>
+          <text class="duty-type">{{item.duty_type}}</text>
+        </view>
+        <view class="card-body">
+          <view class="card-date">{{item.date}}</view>
+          <view class="status {{getStatusClass(item.status)}}">{{getStatusText(item.status)}}</view>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{myRecords.length === 0}}">
+        <text class="empty-text">暂无记录</text>
+      </view>
+    </view>
+  </view>
+</view>

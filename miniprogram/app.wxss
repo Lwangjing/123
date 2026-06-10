@@ -1,0 +1,49 @@
+/**app.wxss**/
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+} 
+
+button {
+  background: initial;
+}
+
+button:focus{
+  outline: 0;
+}
+
+button::after{
+  border: none;
+}
+
+
+/* 设计 Token */
+page {
+  --color-primary: #07c160;
+  --color-primary-light: #e8f8ee;
+  --color-primary-dark: #06ad56;
+  --color-danger: #e54545;
+  --color-warning: #ff8c00;
+  --color-text: #333;
+  --color-text-secondary: #666;
+  --color-text-tertiary: #999;
+  --color-bg: #f6f6f6;
+  --color-card: #fff;
+  --color-border: #f0f0f0;
+  --radius-sm: 8rpx;
+  --radius-md: 12rpx;
+  --radius-lg: 16rpx;
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  --font-sm: 24rpx;
+  --font-base: 28rpx;
+  --font-md: 30rpx;
+  --font-lg: 34rpx;
+  --font-xl: 40rpx;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}

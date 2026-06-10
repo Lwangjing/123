@@ -1,0 +1,16 @@
+- [x] students 集合 — `dutyManage` 云函数已集成 `initDatabase` 类型，部署后调用 `wx.cloud.callFunction({ name: 'dutyManage', data: { type: 'initDatabase' } })` 即可自动创建
+- [x] duty_schedules 集合 — 同上
+- [x] duty_records 集合 — 同上
+- [x] duty_templates 集合 — 同上
+- [x] studentManage 云函数已创建并上传，实现了学生增删改查、批量导入、状态切换
+- [x] dutyManage 云函数已创建并上传，实现了自动排班（随机/轮换）、排班查询、编辑、删除
+- [x] dutyRecord 云函数已创建并上传，实现了签到、完成确认、记录查询、统计
+- [x] 首页 pages/index/index 改造为值日看板，展示今日值和本周概览
+- [x] pages/schedule/schedule 排班管理页面已创建，支持查看、生成、编辑排班
+- [x] pages/students/students 学生管理页面已创建，支持列表、添加、导入、编辑、删除
+- [x] pages/record/record 值日记录页面已创建，支持签到、完成确认
+- [x] pages/history/history 历史记录页面已创建
+- [x] pages/my/my 个人中心页面已创建，包含值日统计
+- [x] app.json 已配置页面路由和 tabBar
+- [x] app.js 中云环境 ID 已设置为 `wxe4cb560b275e3778`
+- [x] 所有页面能正常跳转，云函数调用正常

@@ -1,0 +1,126 @@
+<!-- pages/history/index.wxml -->
+<view class="container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view
+      class="filter-item {{filterType === 'week' ? 'active' : ''}}"
+      data-type="week"
+      bindtap="onFilterChange"
+    >近一周</view>
+    <view
+      class="filter-item {{filterType === 'month' ? 'active' : ''}}"
+      data-type="month"
+      bindtap="onFilterChange"
+    >近一月</view>
+    <view
+      class="filter-item {{filterType === 'custom' ? 'active' : ''}}"
+      data-type="custom"
+      bindtap="onFilterChange"
+    >自定义</view>
+  </view>
+
+  <!-- 自定义日期选择 -->
+  <view class="custom-date" wx:if="{{filterType === 'custom'}}">
+    <picker mode="date" value="{{customStartDate}}" bindchange="onCustomStartChange">
+      <view class="date-picker">开始: {{customStartDate || '请选择'}}</view>
+    </picker>
+    <text class="date-separator">至</text>
+    <picker mode="date" value="{{customEndDate}}" bindchange="onCustomEndChange">
+      <view class="date-picker">结束: {{customEndDate || '请选择'}}</view>
+    </picker>
+    <view class="date-confirm" bindtap="onCustomSearch">查询</view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索学生姓名"
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+      bindconfirm="onSearch"
+      confirm-type="search"
+    />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading && groupedSchedules.length === 0}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 列表 -->
+  <scroll-view
+    class="schedule-list"
+    scroll-y
+    bindscrolltolower="onLoadMore"
+    wx:if="{{!loading || groupedSchedules.length > 0}}"
+  >
+    <view wx:for="{{groupedSchedules}}" wx:key="month">
+      <!-- 月份分割线 -->
+      <view class="month-divider">
+        <text class="month-label">{{item.label}}</text>
+        <view class="divider-line"></view>
+      </view>
+
+      <!-- 记录卡片 -->
+      <view
+        class="schedule-card"
+        wx:for="{{item.items}}"
+        wx:for-item="record"
+        wx:key="_id"
+        data-record="{{record}}"
+        bindtap="onItemTap"
+      >
+        <view class="card-header">
+          <text class="card-date">{{record.date}}</text>
+          <text class="card-type">{{record.duty_type || '值日'}}</text>
+        </view>
+        <view class="card-body">
+          <text class="card-students">{{record.student_names ? record.student_names.join('、') : '暂无'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore && groupedSchedules.length > 0}}">
+      <text>{{loading ? '加载中...' : '上拉加载更多'}}</text>
+    </view>
+    <view class="no-more" wx:if="{{!hasMore && groupedSchedules.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{!loading && groupedSchedules.length === 0}}">
+    <text>暂无排班记录</text>
+  </view>
+
+  <!-- 详情弹窗 -->
+  <view class="modal-mask" wx:if="{{showDetail}}" catchtouchmove="preventTouch" bindtap="closeDetail">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">排班详情</text>
+        <text class="modal-close" bindtap="closeDetail">✕</text>
+      </view>
+      <view class="modal-body" wx:if="{{selectedRecord}}">
+        <view class="detail-row">
+          <text class="detail-label">日期</text>
+          <text class="detail-value">{{selectedRecord.date}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">值日类型</text>
+          <text class="detail-value">{{selectedRecord.duty_type || '值日'}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">值日学生</text>
+          <text class="detail-value">{{selectedRecord.student_names ? selectedRecord.student_names.join('、') : '暂无'}}</text>
+        </view>
+        <view class="detail-row" wx:if="{{selectedRecord.remark}}">
+          <text class="detail-label">备注</text>
+          <text class="detail-value">{{selectedRecord.remark}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

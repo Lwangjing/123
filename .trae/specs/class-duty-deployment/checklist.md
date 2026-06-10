@@ -1,0 +1,6 @@
+- [x] `students` 集合 — `dutyManage` 云函数已添加 `initDatabase` 能力，部署后调用即可自动创建
+- [x] `duty_schedules` 集合 — 同上（一次调用创建全部 4 个集合）
+- [x] `duty_records` 集合 — 同上
+- [x] `duty_templates` 集合 — 同上
+- [x] 前端 UI 已应用设计系统优化：CSS 变量 Token、去除 emoji、删除重复底部导航、统一颜色体系、修正 tabBar 跳转
+- [x] 所有云函数代码无诊断错误，前端页面无诊断错误，emoji 和 bottom-nav 已全部清除

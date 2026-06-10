@@ -1,0 +1,111 @@
+<!-- pages/schedule/index.wxml -->
+<view class="page">
+  <!-- 顶部操作栏 -->
+  <view class="top-bar">
+    <view class="top-bar-title">排班管理</view>
+    <button class="auto-btn" bindtap="openAutoModal">+ 自动排班</button>
+  </view>
+
+  <!-- 日历导航 -->
+  <view class="calendar-nav">
+    <view class="nav-btn" bindtap="prevMonth">‹ 上月</view>
+    <view class="nav-label">{{monthLabel}}</view>
+    <view class="nav-btn" bindtap="nextMonth">下月 ›</view>
+  </view>
+
+  <!-- 日历表格 -->
+  <view class="calendar">
+    <!-- 星期表头 -->
+    <view class="calendar-header">
+      <view class="calendar-header-cell" wx:for="{{WEEK_NAMES}}" wx:key="*this">{{item}}</view>
+    </view>
+    <!-- 日期格子 -->
+    <view class="calendar-body">
+      <view
+        class="calendar-cell {{item.empty ? 'calendar-cell-empty' : ''}} {{item.isToday ? 'calendar-cell-today' : ''}} {{item.hasSchedule ? 'calendar-cell-has' : ''}} {{item.day === selectedDay ? 'calendar-cell-selected' : ''}}"
+        wx:for="{{calendarDays}}"
+        wx:key="date"
+        data-day="{{item.day}}"
+        bindtap="onDayClick"
+      >
+        <view wx:if="{{!item.empty}}" class="calendar-cell-inner">
+          <text class="calendar-day">{{item.day}}</text>
+          <text wx:if="{{item.hasSchedule}}" class="calendar-dot"></text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日期详情弹窗 -->
+  <view wx:if="{{showDetailModal}}" class="modal-mask" bindtap="closeDetailModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-title">{{detailDate}} 排班详情</view>
+      <view wx:if="{{detailSchedules.length === 0}}" class="empty-tip">暂无排班</view>
+      <view wx:else class="detail-list">
+        <view class="detail-item" wx:for="{{detailSchedules}}" wx:key="_id">
+          <view class="detail-item-left">
+            <view class="detail-type">{{item.duty_type}}</view>
+            <view class="detail-students">
+              <text class="student-tag" wx:for="{{item.student_names}}" wx:key="*this">{{item}}</text>
+            </view>
+          </view>
+          <view class="detail-item-actions">
+            <text class="action-btn edit-btn" data-schedule="{{item}}" bindtap="openEditModal">编辑</text>
+            <text class="action-btn delete-btn" data-schedule="{{item}}" bindtap="deleteSchedule">删除</text>
+          </view>
+        </view>
+      </view>
+      <view class="modal-close" bindtap="closeDetailModal">关闭</view>
+    </view>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view wx:if="{{showEditModal}}" class="modal-mask">
+    <view class="modal-content">
+      <view class="modal-title">编辑排班</view>
+      <view class="form-item">
+        <text class="form-label">值日类型</text>
+        <input class="form-input" placeholder="如：打扫教室" value="{{editDutyType}}" bindinput="onEditDutyTypeInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">学生姓名</text>
+        <input class="form-input" placeholder="多个姓名用逗号隔开" value="{{editStudentNames}}" bindinput="onEditStudentInput" />
+      </view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="cancelEdit">取消</button>
+        <button class="btn-confirm" bindtap="saveEdit">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自动排班弹窗 -->
+  <view wx:if="{{showAutoModal}}" class="modal-mask" bindtap="closeAutoModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-title">选择排班模式</view>
+      <view class="mode-list">
+        <view
+          class="mode-item {{autoMode === 'random' ? 'mode-item-active' : ''}}"
+          data-mode="random"
+          bindtap="selectAutoMode"
+        >
+          <view class="mode-item-title">随机排班</view>
+          <view class="mode-item-desc">将学生随机分配到各值日岗位</view>
+        </view>
+        <view
+          class="mode-item {{autoMode === 'rotation' ? 'mode-item-active' : ''}}"
+          data-mode="rotation"
+          bindtap="selectAutoMode"
+        >
+          <view class="mode-item-title">轮换排班</view>
+          <view class="mode-item-desc">按顺序轮换学生到不同值日岗位</view>
+        </view>
+      </view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="closeAutoModal">取消</button>
+        <button class="btn-confirm" bindtap="confirmAutoSchedule">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航已由 app.json tabBar 提供 -->
+</view>

@@ -1,0 +1,90 @@
+<!-- pages/students/index.wxml -->
+<view class="container">
+  <view class="header">
+    <button class="btn-primary" bindtap="showAddForm">添加学生</button>
+  </view>
+
+  <view class="student-list">
+    <view class="student-item" wx:for="{{students}}" wx:key="_id" wx:for-item="student">
+      <view class="student-info">
+        <view class="student-row">
+          <text class="label">姓名</text>
+          <text class="value">{{student.name}}</text>
+        </view>
+        <view class="student-row">
+          <text class="label">性别</text>
+          <text class="value">{{student.gender || '-'}}</text>
+        </view>
+        <view class="student-row">
+          <text class="label">学号</text>
+          <text class="value">{{student.studentId || '-'}}</text>
+        </view>
+        <view class="student-row">
+          <text class="label">小组</text>
+          <text class="value">{{student.group || '-'}}</text>
+        </view>
+        <view class="student-row">
+          <text class="label">参与排班</text>
+          <switch class="switch" checked="{{student.isActive}}" data-student="{{student}}" bindchange="toggleActive" />
+        </view>
+      </view>
+      <view class="student-actions">
+        <button class="btn-edit" size="mini" data-student="{{student}}" bindtap="showEditForm">编辑</button>
+        <button class="btn-delete" size="mini" data-student="{{student}}" bindtap="deleteStudent">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer" wx:if="{{students.length > 0}}">
+    <button class="btn-batch" bindtap="showBatchImport">批量导入</button>
+  </view>
+</view>
+
+<!-- 添加/编辑表单弹窗 -->
+<view class="modal-mask" wx:if="{{showForm}}" bindtap="hideForm">
+  <view class="modal-content" catchtap="">
+    <view class="modal-title">{{formMode === 'add' ? '添加学生' : '编辑学生'}}</view>
+    <view class="form-item">
+      <text class="form-label">姓名</text>
+      <input class="form-input" placeholder="请输入姓名" value="{{formData.name}}" data-field="name" bindinput="onFieldInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">性别</text>
+      <picker class="form-input" mode="selector" range="{{['男','女']}}" value="{{formData.gender === '女' ? 1 : 0}}" bindchange="onGenderChange">
+        <view>{{formData.gender || '请选择性别'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">学号</text>
+      <input class="form-input" placeholder="请输入学号" value="{{formData.studentId}}" data-field="studentId" bindinput="onFieldInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">小组</text>
+      <input class="form-input" placeholder="请输入小组" value="{{formData.group}}" data-field="group" bindinput="onFieldInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <input class="form-input" placeholder="请输入备注" value="{{formData.remark}}" data-field="remark" bindinput="onFieldInput" />
+    </view>
+    <view class="modal-actions">
+      <button class="btn-cancel" bindtap="hideForm">取消</button>
+      <button class="btn-confirm" type="primary" bindtap="submitForm">保存</button>
+    </view>
+  </view>
+</view>
+
+<!-- 批量导入弹窗 -->
+<view class="modal-mask" wx:if="{{showBatchImport}}" bindtap="hideBatchImport">
+  <view class="modal-content" catchtap="">
+    <view class="modal-title">批量导入学生</view>
+    <view class="form-item">
+      <text class="form-label">学生姓名</text>
+      <textarea class="form-textarea" placeholder="每行输入一个学生姓名" value="{{batchInput}}" bindinput="onBatchInput" />
+    </view>
+    <view class="modal-tip">每行一个学生姓名，导入后会自动生成学号</view>
+    <view class="modal-actions">
+      <button class="btn-cancel" bindtap="hideBatchImport">取消</button>
+      <button class="btn-confirm" type="primary" bindtap="submitBatchImport">确认导入</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,51 @@
+<!-- pages/index/index.wxml -->
+<view class="page">
+  <!-- 顶部日期区域 -->
+  <view class="header">
+    <view class="header-date">{{todayDisplay}}</view>
+    <view class="header-weekday">{{todayWeekday}}</view>
+  </view>
+
+  <!-- 今日值日看板 -->
+  <view class="section">
+    <view class="section-title">今日值日</view>
+    <view wx:if="{{loading}}" class="loading-tip">加载中...</view>
+    <view wx:elif="{{todaySchedules.length === 0}}" class="empty-tip">今日暂无排班</view>
+    <view wx:else class="card-list">
+      <view
+        class="duty-card"
+        wx:for="{{todaySchedules}}"
+        wx:key="_id"
+        data-schedule="{{item}}"
+        bindtap="goRecord"
+      >
+        <view class="duty-card-type">{{item.duty_type}}</view>
+        <view class="duty-card-students">
+          <text class="student-tag" wx:for="{{item.student_names}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="duty-card-action">去签到 ›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 本周值日概览 -->
+  <view class="section">
+    <view class="section-title">本周值日概览</view>
+    <view class="week-list">
+      <view
+        class="week-item {{item.isToday ? 'week-item-today' : ''}}"
+        wx:for="{{weekOverview}}"
+        wx:key="date"
+      >
+        <view class="week-item-header">
+          <text class="week-item-day">{{item.weekdayName}}</text>
+          <text class="week-item-date">{{item.date.slice(5)}}</text>
+          <text wx:if="{{item.isToday}}" class="week-item-badge">今天</text>
+        </view>
+        <view class="week-item-summary {{item.hasSchedule ? '' : 'empty'}}">
+          {{item.summary}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

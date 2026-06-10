@@ -1,0 +1,257 @@
+/* pages/history/index.wxss */
+page {
+  background-color: var(--color-bg);
+  font-family: PingFang SC;
+}
+
+.container {
+  padding: 20rpx 30rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  display: flex;
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.filter-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: var(--font-base);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+.filter-item.active {
+  background-color: var(--color-primary);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* 自定义日期 */
+.custom-date {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: 16rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.date-picker {
+  font-size: 26rpx;
+  color: var(--color-text);
+  padding: 8rpx 16rpx;
+  background-color: var(--color-bg);
+  border-radius: 6rpx;
+}
+
+.date-separator {
+  margin: 0 12rpx;
+  font-size: 26rpx;
+  color: var(--color-text-tertiary);
+}
+
+.date-confirm {
+  margin-left: auto;
+  padding: 8rpx 24rpx;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 26rpx;
+  border-radius: 6rpx;
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: 12rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: var(--font-base);
+  height: 60rpx;
+  padding: 0 16rpx;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.search-btn {
+  margin-left: 16rpx;
+  padding: 12rpx 24rpx;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 26rpx;
+  border-radius: var(--radius-sm);
+}
+
+/* 加载状态 */
+.loading {
+  text-align: center;
+  padding: 100rpx 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-base);
+}
+
+/* 列表 */
+.schedule-list {
+  max-height: calc(100vh - 280rpx);
+}
+
+/* 月份分割线 */
+.month-divider {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 0 16rpx;
+}
+
+.month-label {
+  font-size: var(--font-md);
+  font-weight: 500;
+  color: var(--color-text);
+  margin-right: 20rpx;
+  white-space: nowrap;
+}
+
+.divider-line {
+  flex: 1;
+  height: 2rpx;
+  background-color: var(--color-border);
+}
+
+/* 记录卡片 */
+.schedule-card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.schedule-card:active {
+  opacity: 0.8;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.card-date {
+  font-size: var(--font-md);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.card-type {
+  margin-left: auto;
+  font-size: var(--font-sm);
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.card-body {
+  font-size: var(--font-base);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* 加载更多 */
+.load-more,
+.no-more {
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 26rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* 空状态 */
+.empty {
+  text-align: center;
+  padding: 200rpx 0;
+  font-size: var(--font-base);
+  color: var(--color-text-tertiary);
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background-color: var(--color-card);
+  border-radius: var(--radius-lg);
+  width: 85%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 32rpx 0;
+}
+
+.modal-title {
+  font-size: var(--font-lg);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.modal-close {
+  font-size: 32rpx;
+  color: var(--color-text-tertiary);
+  padding: 8rpx;
+}
+
+.modal-body {
+  padding: 24rpx 32rpx 32rpx;
+}
+
+.detail-row {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  width: 160rpx;
+  font-size: var(--font-base);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.detail-value {
+  flex: 1;
+  font-size: var(--font-base);
+  color: var(--color-text);
+  line-height: 1.6;
+}

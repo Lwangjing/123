@@ -165,3 +165,35 @@ page {
 .week-item-summary.empty {
   color: #ccc;
 }
+
+/* 快捷入口 */
+.quick-nav {
+  display: flex;
+  gap: 20rpx;
+}
+
+.nav-btn {
+  flex: 1;
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  box-shadow: var(--shadow-md);
+}
+
+.nav-btn:active {
+  background-color: #f9f9f9;
+}
+
+.nav-icon {
+  font-size: 40rpx;
+}
+
+.nav-text {
+  font-size: var(--font-md);
+  font-weight: 500;
+  color: var(--color-text);
+}

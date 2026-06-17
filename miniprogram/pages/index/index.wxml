@@ -28,6 +28,20 @@
     </view>
   </view>
 
+  <!-- 快捷入口 -->
+  <view class="section">
+    <view class="quick-nav">
+      <view class="nav-btn" bindtap="goStudents">
+        <text class="nav-icon">👤</text>
+        <text class="nav-text">学生管理</text>
+      </view>
+      <view class="nav-btn" bindtap="goSchedule">
+        <text class="nav-icon">📅</text>
+        <text class="nav-text">排班管理</text>
+      </view>
+    </view>
+  </view>
+
   <!-- 本周值日概览 -->
   <view class="section">
     <view class="section-title">本周值日概览</view>

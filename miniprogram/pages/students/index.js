@@ -28,10 +28,11 @@ Page({
     wx.showLoading({ title: '加载中...' });
     wx.cloud.callFunction({
       name: 'studentManage',
-      data: { type: 'list' },
+      data: { type: 'getStudentList' },
     })
     .then((resp) => {
-      this.setData({ students: resp.result.data || [] });
+      const result = resp.result || {};
+      this.setData({ students: result.data || [] });
       wx.hideLoading();
     })
     .catch((e) => {
@@ -69,6 +70,8 @@ Page({
     this.setData({ showForm: false });
   },
 
+  preventClose() {},
+
   onFieldInput(e) {
     const field = e.currentTarget.dataset.field;
     const value = e.detail.value;
@@ -90,32 +93,33 @@ Page({
       name: 'studentManage',
       data: formMode === 'add'
         ? {
-            type: 'add',
-            data: {
-              name: formData.name,
-              gender: formData.gender,
-              studentId: formData.studentId,
-              group: formData.group,
-              remark: formData.remark,
-            },
+            type: 'addStudent',
+            name: formData.name,
+            gender: formData.gender,
+            student_no: formData.studentId,
+            group_name: formData.group,
+            remark: formData.remark,
           }
         : {
-            type: 'update',
-            data: {
-              _id: formData._id,
-              name: formData.name,
-              gender: formData.gender,
-              studentId: formData.studentId,
-              group: formData.group,
-              remark: formData.remark,
-            },
+            type: 'updateStudent',
+            _id: formData._id,
+            name: formData.name,
+            gender: formData.gender,
+            student_no: formData.studentId,
+            group_name: formData.group,
+            remark: formData.remark,
           },
     };
     wx.cloud.callFunction(params)
-      .then(() => {
-        wx.showToast({ title: formMode === 'add' ? '添加成功' : '更新成功' });
-        this.hideForm();
-        this.loadStudents();
+      .then((resp) => {
+        const result = resp.result || {};
+        if (result.success) {
+          wx.showToast({ title: formMode === 'add' ? '添加成功' : '更新成功' });
+          this.hideForm();
+          this.loadStudents();
+        } else {
+          wx.showToast({ title: result.errMsg || '操作失败', icon: 'none' });
+        }
       })
       .catch((e) => {
         wx.showToast({ title: '操作失败', icon: 'none' });
@@ -134,11 +138,16 @@ Page({
           wx.showLoading({ title: '删除中...' });
           wx.cloud.callFunction({
             name: 'studentManage',
-            data: { type: 'delete', data: { _id: student._id } },
+            data: { type: 'deleteStudent', _id: student._id },
           })
-          .then(() => {
-            wx.showToast({ title: '删除成功' });
-            this.loadStudents();
+          .then((resp) => {
+            const result = resp.result || {};
+            if (result.success) {
+              wx.showToast({ title: '删除成功' });
+              this.loadStudents();
+            } else {
+              wx.showToast({ title: result.errMsg || '删除失败', icon: 'none' });
+            }
           })
           .catch((e) => {
             wx.showToast({ title: '删除失败', icon: 'none' });
@@ -155,14 +164,19 @@ Page({
     const newActive = !student.isActive;
     wx.cloud.callFunction({
       name: 'studentManage',
-      data: { type: 'toggleActive', data: { _id: student._id, isActive: newActive } },
+      data: { type: 'toggleActive', _id: student._id },
     })
-    .then(() => {
-      const students = this.data.students.map((s) => {
-        if (s._id === student._id) s.isActive = newActive;
-        return s;
-      });
-      this.setData({ students });
+    .then((resp) => {
+      const result = resp.result || {};
+      if (result.success) {
+        const students = this.data.students.map((s) => {
+          if (s._id === student._id) s.isActive = newActive;
+          return s;
+        });
+        this.setData({ students });
+      } else {
+        wx.showToast({ title: result.errMsg || '操作失败', icon: 'none' });
+      }
     })
     .catch((e) => {
       wx.showToast({ title: '操作失败', icon: 'none' });
@@ -196,12 +210,17 @@ Page({
     wx.showLoading({ title: '导入中...' });
     wx.cloud.callFunction({
       name: 'studentManage',
-      data: { type: 'batchAdd', data: { names } },
+      data: { type: 'addStudentsBatch', students: names.map((name) => ({ name })) },
     })
-    .then(() => {
-      wx.showToast({ title: `成功导入 ${names.length} 名学生` });
-      this.hideBatchImport();
-      this.loadStudents();
+    .then((resp) => {
+      const result = resp.result || {};
+      if (result.success) {
+        wx.showToast({ title: `成功导入 ${names.length} 名学生` });
+        this.hideBatchImport();
+        this.loadStudents();
+      } else {
+        wx.showToast({ title: result.errMsg || '导入失败', icon: 'none' });
+      }
     })
     .catch((e) => {
       wx.showToast({ title: '导入失败', icon: 'none' });

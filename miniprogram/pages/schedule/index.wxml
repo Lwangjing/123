@@ -38,7 +38,7 @@
 
   <!-- 日期详情弹窗 -->
   <view wx:if="{{showDetailModal}}" class="modal-mask" bindtap="closeDetailModal">
-    <view class="modal-content" catchtap="">
+    <view class="modal-content" catchtap="preventClose">
       <view class="modal-title">{{detailDate}} 排班详情</view>
       <view wx:if="{{detailSchedules.length === 0}}" class="empty-tip">暂无排班</view>
       <view wx:else class="detail-list">
@@ -61,7 +61,7 @@
 
   <!-- 编辑弹窗 -->
   <view wx:if="{{showEditModal}}" class="modal-mask">
-    <view class="modal-content">
+    <view class="modal-content" catchtap="preventClose">
       <view class="modal-title">编辑排班</view>
       <view class="form-item">
         <text class="form-label">值日类型</text>
@@ -80,7 +80,7 @@
 
   <!-- 自动排班弹窗 -->
   <view wx:if="{{showAutoModal}}" class="modal-mask" bindtap="closeAutoModal">
-    <view class="modal-content" catchtap="">
+    <view class="modal-content" catchtap="preventClose">
       <view class="modal-title">选择排班模式</view>
       <view class="mode-list">
         <view
@@ -102,7 +102,31 @@
       </view>
       <view class="modal-actions">
         <button class="btn-cancel" bindtap="closeAutoModal">取消</button>
-        <button class="btn-confirm" bindtap="confirmAutoSchedule">确定</button>
+        <button class="btn-confirm" bindtap="confirmAutoSchedule">下一步</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 排班参数表单弹窗 -->
+  <view wx:if="{{showParamsModal}}" class="modal-mask" bindtap="closeParamsModal">
+    <view class="modal-content" catchtap="preventClose">
+      <view class="modal-title">设置排班参数</view>
+      <view class="form-item">
+        <text class="form-label">排班日期</text>
+        <input class="form-input" placeholder="格式：2026-06-17" value="{{paramsDate}}" bindinput="onParamsDateInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">值日类型</text>
+        <input class="form-input" placeholder="多个类型用逗号隔开" value="{{paramsDutyTypes}}" bindinput="onParamsDutyTypesInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">每个岗位人数</text>
+        <input class="form-input" type="number" placeholder="如：2" value="{{paramsStudentsPerDuty}}" bindinput="onParamsStudentsPerDutyInput" />
+      </view>
+      <view class="modal-tip">请确保学生管理页面已有足够的激活学生</view>
+      <view class="modal-actions">
+        <button class="btn-cancel" bindtap="closeParamsModal">取消</button>
+        <button class="btn-confirm" bindtap="doAutoSchedule">开始排班</button>
       </view>
     </view>
   </view>

@@ -50,7 +50,7 @@ Page({
   },
 
   loadSchedules() {
-    const { filterType, searchKeyword, page, pageSize } = this.data;
+    const { filterType, searchKeyword } = this.data;
     this.setData({ loading: true });
 
     const { start, end } = this.getDateRange(filterType);
@@ -68,17 +68,14 @@ Page({
           type: 'getScheduleByDateRange',
           startDate: start,
           endDate: end,
-          page,
-          pageSize,
-          keyword: searchKeyword,
         },
       })
       .then((resp) => {
-        const records = resp.result?.data || [];
+        const records = (resp.result && resp.result.data) || [];
         const grouped = this.groupByMonth(records);
         this.setData({
           groupedSchedules: grouped,
-          hasMore: records.length >= pageSize,
+          hasMore: false,
           loading: false,
         });
         wx.hideLoading();

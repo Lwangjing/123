@@ -28,16 +28,19 @@ Page({
         },
       })
       .then((resp) => {
-        const stats = resp.result?.data || {};
-        const rate = stats.completionRate || 0;
-        const rateNum = Math.round(rate * 100);
+        const result = resp.result || {};
+        const stats = result.data || {};
+        // stats 可能是单个统计对象或数组
+        const stat = Array.isArray(stats) ? (stats[0] || {}) : stats;
+        const rate = stat.completionRate || '0%';
+        const rateNum = parseInt(rate) || 0;
         this.setData({
           statistics: {
-            totalCount: stats.totalCount || 0,
-            completedCount: stats.completedCount || 0,
-            completionRate: rate,
+            totalCount: stat.total || 0,
+            completedCount: stat.completed || 0,
+            completionRate: parseFloat(rate) / 100 || 0,
             completionRateNum: rateNum,
-            completionRateDisplay: rateNum + '%',
+            completionRateDisplay: rate,
           },
         });
       })
@@ -53,11 +56,11 @@ Page({
         name: 'dutyRecord',
         data: {
           type: 'getMyRecords',
-          pageSize: 5,
         },
       })
       .then((resp) => {
-        const records = resp.result?.data || [];
+        const result = resp.result || {};
+        const records = result.data || [];
         this.setData({ recentRecords: records, loading: false });
         wx.hideLoading();
       })

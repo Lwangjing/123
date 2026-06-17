@@ -9,24 +9,47 @@ const _ = db.command;
 // 签到打卡
 const checkIn = async (event) => {
   try {
-    const { record_id, schedule_id, student_id } = event;
+    const { record_id, schedule_id, student_id, student_name, date, duty_type } = event;
     let query = {};
 
     if (record_id) {
       query = { _id: record_id };
     } else if (schedule_id && student_id) {
       query = { schedule_id, student_id };
+    } else if (schedule_id && student_name) {
+      query = { schedule_id, student_name };
     } else {
-      return { success: false, errMsg: "参数不足，需要 record_id 或 schedule_id + student_id" };
+      return { success: false, errMsg: "参数不足，需要 record_id 或 schedule_id + student_id/student_name" };
     }
 
-    await db.collection("duty_records").where(query).update({
-      data: {
-        status: "checked_in",
-        check_in_time: db.serverDate(),
-        updated_at: db.serverDate(),
-      },
-    });
+    const res = await db.collection("duty_records").where(query).get();
+
+    if (res.data.length > 0) {
+      await db.collection("duty_records").doc(res.data[0]._id).update({
+        data: {
+          status: "checked_in",
+          check_in_time: db.serverDate(),
+          updated_at: db.serverDate(),
+        },
+      });
+    } else if (schedule_id && student_id) {
+      // 记录不存在，自动创建
+      await db.collection("duty_records").add({
+        data: {
+          schedule_id,
+          student_id,
+          student_name: student_name || "",
+          date: date || "",
+          duty_type: duty_type || "",
+          status: "checked_in",
+          check_in_time: db.serverDate(),
+          created_at: db.serverDate(),
+          updated_at: db.serverDate(),
+        },
+      });
+    } else {
+      return { success: false, errMsg: "记录不存在，无法签到" };
+    }
 
     return { success: true };
   } catch (e) {

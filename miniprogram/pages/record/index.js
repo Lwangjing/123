@@ -48,13 +48,13 @@ Page({
       data: { type: 'getScheduleByDate', date: dateStr },
     })
     .then((resp) => {
-      const schedules = resp.result.data || [];
+      const schedules = (resp.result && resp.result.data) || [];
       // 同时查询该天的值日记录以获取状态
       wx.cloud.callFunction({
         name: 'dutyRecord',
         data: { type: 'getRecordsByDate', date: dateStr },
       }).then((recordResp) => {
-        const records = recordResp.result.data || [];
+        const records = (recordResp.result && recordResp.result.data) || [];
         // 构建记录状态映射: schedule_id -> { student_name: status }
         const statusMap = {};
         records.forEach((r) => {
@@ -65,17 +65,23 @@ Page({
         // 扁平化并合并状态
         const items = [];
         schedules.forEach((s) => {
-          (s.student_names || []).forEach((name) => {
+          (s.student_names || []).forEach((name, idx) => {
             const scheduleStatusMap = statusMap[s._id] || {};
-            // 尝试用姓名或索引匹配状态
-            const matchedStatus = scheduleStatusMap[name];
+            // 尝试用姓名匹配状态，获取对应的 record_id
+            const matchedRecord = records.find(r =>
+              r.schedule_id === s._id &&
+              (r.student_name === name || r.student_id === s.student_ids?.[idx])
+            );
+            const matchedStatus = matchedRecord ? matchedRecord.status : (scheduleStatusMap[name] || 'pending');
             items.push({
-              _id: s._id + '_' + name,
+              _id: matchedRecord ? matchedRecord._id : (s._id + '_' + name),
               schedule_id: s._id,
+              record_id: matchedRecord ? matchedRecord._id : null,
+              student_id: s.student_ids?.[idx] || null,
               student_name: name,
               duty_type: s.duty_type,
               date: s.date,
-              status: matchedStatus || 'pending',
+              status: matchedStatus,
             });
           });
         });
@@ -103,7 +109,8 @@ Page({
       data: { type: 'getMyRecords' },
     })
     .then((resp) => {
-      const list = resp.result.data || [];
+      const result = resp.result || {};
+      const list = result.data || [];
       this.setData({ myRecords: list });
       wx.hideLoading();
     })
@@ -129,11 +136,24 @@ Page({
     wx.showLoading({ title: '签到中...' });
     wx.cloud.callFunction({
       name: 'dutyRecord',
-      data: { type: 'checkIn', data: { recordId: item.schedule_id } },
+      data: {
+        type: 'checkIn',
+        record_id: item.record_id || undefined,
+        schedule_id: item.schedule_id,
+        student_id: item.student_id || undefined,
+        student_name: item.student_name,
+        date: item.date,
+        duty_type: item.duty_type,
+      },
     })
-    .then(() => {
-      wx.showToast({ title: '签到成功' });
-      this.loadTodaySchedule(this.data.todayDate);
+    .then((resp) => {
+      const result = resp.result || {};
+      if (result.success) {
+        wx.showToast({ title: '签到成功' });
+        this.loadTodaySchedule(this.data.todayDate);
+      } else {
+        wx.showToast({ title: result.errMsg || '签到失败', icon: 'none' });
+      }
     })
     .catch((e) => {
       wx.showToast({ title: '签到失败', icon: 'none' });
@@ -144,14 +164,23 @@ Page({
 
   confirmComplete(e) {
     const item = e.currentTarget.dataset.item;
+    if (!item.record_id) {
+      wx.showToast({ title: '记录不存在', icon: 'none' });
+      return;
+    }
     wx.showLoading({ title: '提交中...' });
     wx.cloud.callFunction({
       name: 'dutyRecord',
-      data: { type: 'confirmComplete', data: { recordId: item.schedule_id } },
+      data: { type: 'confirmComplete', record_id: item.record_id },
     })
-    .then(() => {
-      wx.showToast({ title: '已完成' });
-      this.loadTodaySchedule(this.data.todayDate);
+    .then((resp) => {
+      const result = resp.result || {};
+      if (result.success) {
+        wx.showToast({ title: '已完成' });
+        this.loadTodaySchedule(this.data.todayDate);
+      } else {
+        wx.showToast({ title: result.errMsg || '操作失败', icon: 'none' });
+      }
     })
     .catch((e) => {
       wx.showToast({ title: '操作失败', icon: 'none' });

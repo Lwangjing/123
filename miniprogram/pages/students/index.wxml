@@ -17,11 +17,11 @@
         </view>
         <view class="student-row">
           <text class="label">学号</text>
-          <text class="value">{{student.studentId || '-'}}</text>
+          <text class="value">{{student.student_no || '-'}}</text>
         </view>
         <view class="student-row">
           <text class="label">小组</text>
-          <text class="value">{{student.group || '-'}}</text>
+          <text class="value">{{student.group_name || '-'}}</text>
         </view>
         <view class="student-row">
           <text class="label">参与排班</text>
@@ -42,7 +42,7 @@
 
 <!-- 添加/编辑表单弹窗 -->
 <view class="modal-mask" wx:if="{{showForm}}" bindtap="hideForm">
-  <view class="modal-content" catchtap="">
+  <view class="modal-content" catchtap="preventClose">
     <view class="modal-title">{{formMode === 'add' ? '添加学生' : '编辑学生'}}</view>
     <view class="form-item">
       <text class="form-label">姓名</text>
@@ -75,7 +75,7 @@
 
 <!-- 批量导入弹窗 -->
 <view class="modal-mask" wx:if="{{showBatchImport}}" bindtap="hideBatchImport">
-  <view class="modal-content" catchtap="">
+  <view class="modal-content" catchtap="preventClose">
     <view class="modal-title">批量导入学生</view>
     <view class="form-item">
       <text class="form-label">学生姓名</text>

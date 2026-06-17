@@ -13,6 +13,11 @@ Page({
     // 自动排班弹窗
     showAutoModal: false,
     autoMode: 'random', // random | rotation
+    // 排班参数表单
+    showParamsModal: false,
+    paramsDate: '',
+    paramsDutyTypes: '',
+    paramsStudentsPerDuty: '2',
     // 编辑弹窗
     showEditModal: false,
     editingSchedule: null,
@@ -169,6 +174,8 @@ Page({
     this.setData({ showDetailModal: false });
   },
 
+  preventClose() {},
+
   // 打开编辑弹窗
   openEditModal(e) {
     const { schedule } = e.currentTarget.dataset;
@@ -297,65 +304,69 @@ Page({
   // 执行自动排班
   confirmAutoSchedule() {
     const { autoMode } = this.data;
-    // 弹窗让用户输入排班参数
-    wx.showModal({
-      title: '自动排班',
-      content: `即将开始${autoMode === 'random' ? '随机' : '轮换'}排班，请先设置值日类型。`,
-      confirmText: '去设置',
-      success: (res) => {
-        if (res.confirm) {
-          this.setData({ showAutoModal: false });
-          // 弹出参数设置弹窗
-          this.showScheduleParamsModal();
-        }
-      },
-    });
-  },
-
-  // 显示排班参数设置弹窗
-  showScheduleParamsModal() {
-    const { autoMode } = this.data;
-    wx.showModal({
-      title: '输入排班参数',
-      content: '格式：日期,值日类型1,值日类型2,...\n每行一条记录',
-      confirmText: '使用预设',
-      cancelText: '取消',
-      success: (res) => {
-        if (res.confirm) {
-          // 使用预设参数自动排班今天的
-          this.doAutoSchedule(autoMode);
-        }
-      },
-    });
-  },
-
-  // 执行自动排班
-  doAutoSchedule(mode) {
     const now = new Date();
-    const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    this.setData({
+      showAutoModal: false,
+      showParamsModal: true,
+      paramsDate: todayStr,
+      paramsDutyTypes: '打扫教室,擦黑板,倒垃圾,整理桌椅',
+      paramsStudentsPerDuty: '2',
+    });
+  },
+
+  // 排班参数输入
+  onParamsDateInput(e) {
+    this.setData({ paramsDate: e.detail.value });
+  },
+
+  onParamsDutyTypesInput(e) {
+    this.setData({ paramsDutyTypes: e.detail.value });
+  },
+
+  onParamsStudentsPerDutyInput(e) {
+    this.setData({ paramsStudentsPerDuty: e.detail.value });
+  },
+
+  // 关闭参数弹窗
+  closeParamsModal() {
+    this.setData({ showParamsModal: false });
+  },
+
+  // 确认执行自动排班
+  doAutoSchedule() {
+    const { autoMode, paramsDate, paramsDutyTypes, paramsStudentsPerDuty } = this.data;
+    if (!paramsDate) {
+      wx.showToast({ title: '请选择日期', icon: 'none' });
+      return;
+    }
+    const dutyTypes = paramsDutyTypes.split(/[,，\s]+/).filter(Boolean);
+    if (dutyTypes.length === 0) {
+      wx.showToast({ title: '请填写值日类型', icon: 'none' });
+      return;
+    }
+    const studentsPerDuty = parseInt(paramsStudentsPerDuty) || 2;
+
+    const now = new Date(paramsDate);
     const weekday = now.getDay() || 7;
-
-    // 获取当前学年周次（简化：使用当前日期所在周作为周次）
     const weekNumber = this.getWeekNumber(now);
-
-    // 预设值日类型
-    const dutyTypes = ['打扫教室', '擦黑板', '倒垃圾', '整理桌椅'];
 
     wx.showLoading({ title: '自动排班中...' });
     wx.cloud.callFunction({
       name: 'dutyManage',
       data: {
         type: 'generateSchedule',
-        date,
+        date: paramsDate,
         weekday,
         week_number: weekNumber,
         duty_types: dutyTypes,
-        students_per_duty: 2,
-        mode,
+        students_per_duty: studentsPerDuty,
+        mode: autoMode,
       },
     }).then((resp) => {
       if (resp.result.success) {
         wx.showToast({ title: '排班成功' });
+        this.setData({ showParamsModal: false });
         this.loadMonthSchedules();
       } else {
         wx.showToast({ title: resp.result.errMsg || '排班失败', icon: 'none' });

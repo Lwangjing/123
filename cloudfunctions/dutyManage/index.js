@@ -18,13 +18,14 @@ const generateSchedule = async (event) => {
       };
     }
 
-    // 查询该日期是否已有排班
+    // 查询该日期是否已有排班，有则先清除
     const existing = await db.collection("duty_schedules").where({ date }).get();
     if (existing.data.length > 0) {
-      return {
-        success: false,
-        errMsg: "该日期已有排班记录，请先删除后再生成",
-      };
+      const existingIds = existing.data.map(s => s._id);
+      await db.collection("duty_records").where({ schedule_id: _.in(existingIds) }).remove();
+      for (const s of existing.data) {
+        await db.collection("duty_schedules").doc(s._id).remove();
+      }
     }
 
     // 查询所有激活的学生
@@ -83,6 +84,7 @@ const generateSchedule = async (event) => {
         dutyRecords.push({
           schedule_id: scheduleId,
           student_id: student._id,
+          student_name: student.name,
           date,
           duty_type: dutyType,
           status: "pending",
